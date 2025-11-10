@@ -1,0 +1,82 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: none;
+  list-style: none;
+  text-decoration: none;
+}
+
+:root {
+  --bg-color: #f5efe7;
+  --primary-color: #213555;
+  --secondary-color: #3e5879;
+  --sage-color: #777c6d;
+  --beige-color: #f5efe7;
+  --white-color: #fff;
+}
+
+body {
+  font-family: "Roboto", sans-serif;
+  background: var(--bg-color);
+}
+
+.container {
+  max-width: 600px;
+  min-height: 100vh;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card_container {
+  margin-top: 50px;
+  text-align: center;
+  perspective: 1000px;
+}
+
+.card_container h1 {
+  margin-bottom: 40px;
+}
+
+.card {
+  width: 265px;
+  height: 350px;
+  box-shadow: 7px 7px 8px rgba(0, 0, 0, 0.4);
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.6s ease;
+}
+
+.card p {
+  font-size: 12px;
+}
+
+.front {
+  background: var(--primary-color);
+  color: var(--white-color);
+}
+
+.back {
+  background: var(--secondary-color);
+  color: var(--white-color);
+  transform: rotateY(180deg);
+}
+
+.front,
+.back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.card:hover {
+  transform: rotateY(180deg);
+}
